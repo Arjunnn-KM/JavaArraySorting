@@ -1,5 +1,6 @@
 import java.util.Scanner;
 public class ArraySorting {
+    // Method to sort the array using Bubble Sort
     static void sortArray(int a[]) {
         for (int i = 0; i < a.length - 1; i++) {
             for (int j = 0; j < a.length - i - 1; j++) {
@@ -11,19 +12,27 @@ public class ArraySorting {
             }
         }
     }
+    // Method to find second highest number
     static int secondHighest(int a[]) {
         return a[a.length - 2];
     }
+    // Method to find second lowest number
     static int secondLowest(int a[]) {
         return a[1];
     }
+    // Method to display array elements
+    static void displayArray(int a[]) {
+        for (int i = 0; i < a.length; i++) {
+            System.out.print(a[i] + " ");
+        }
+    }
     public static void main(String args[]) {
-        Scanner sc = new Scanner(System.in);
+        Scanner scn = new Scanner(System.in);
         int a[] = new int[5];
         System.out.println("Enter 5 different numbers:");
         for (int i = 0; i < 5; i++) {
             System.out.print("Enter number " + (i + 1) + ": ");
-            int num = sc.nextInt();
+            int num = scn.nextInt();
             boolean duplicate = false;
             for (int j = 0; j < i; j++) {
                 if (a[j] == num) {
@@ -40,11 +49,9 @@ public class ArraySorting {
         }
         sortArray(a);
         System.out.println("\nNumbers in ascending order:");
-        for (int i = 0; i < 5; i++) {
-            System.out.print(a[i] + " ");
-        }
+        displayArray(a);
         System.out.println("\nSecond highest number: " + secondHighest(a));
         System.out.println("Second lowest number: " + secondLowest(a));
-        sc.close();
+        scn.close();
     }
 }
