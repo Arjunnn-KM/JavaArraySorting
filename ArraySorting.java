@@ -2,16 +2,21 @@ import java.util.Scanner;
 public class ArraySorting {
     // Method to sort the array using Bubble Sort
     static void sortArray(int a[]) {
-        for (int i = 0; i < a.length - 1; i++) {
-            for (int j = 0; j < a.length - i - 1; j++) {
-                if (a[j] > a[j + 1]) {
-                    int temp = a[j];
-                    a[j] = a[j + 1];
-                    a[j + 1] = temp;
-                }
+    for (int i = 0; i < a.length - 1; i++) {
+        boolean swapped = false;
+        for (int j = 0; j < a.length - i - 1; j++) {
+            if (a[j] > a[j + 1]) {
+                int temp = a[j];
+                a[j] = a[j + 1];
+                a[j + 1] = temp;
+                swapped = true;
             }
         }
+        if (!swapped) {
+            break;
+        }
     }
+}
     // Method to find second highest number
     static int secondHighest(int a[]) {
         return a[a.length - 2];
